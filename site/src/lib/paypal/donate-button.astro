@@ -1,0 +1,74 @@
+---
+interface Props {
+  hostedButtonId: string;
+  class?: string;
+}
+
+const { hostedButtonId, class: className } = Astro.props;
+---
+
+<button type="button" data-paypal-donate={hostedButtonId} class={className}>
+  <slot />
+</button>
+
+<script>
+  import { loadDonateScript, type DonationCompleteParams } from "./donate-sdk";
+
+  const donateScriptPromise = loadDonateScript();
+
+  async function startPayPalDonation(
+    hostedButtonId: string,
+    buttonEl: HTMLButtonElement,
+  ) {
+    const paypal = await donateScriptPromise;
+    const containerId = `paypal-donate-${hostedButtonId}`;
+
+    let container = document.getElementById(containerId);
+
+    if (!container) {
+      container = document.createElement("div");
+      container.id = containerId;
+      container.style.display = "none";
+      document.body.appendChild(container);
+    }
+
+    container.innerHTML = "";
+
+    paypal.Donation.Button({
+      env: "production",
+      hosted_button_id: hostedButtonId,
+      image: {
+        src: "https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif",
+        alt: "Donate with PayPal button",
+        title: "PayPal - The safer, easier way to pay online!",
+      },
+      onComplete: (params: DonationCompleteParams) => {
+        window.location.assign("/donate-success");
+      },
+    }).render(`#${containerId}`);
+
+    (container.firstElementChild as HTMLElement)?.click();
+  }
+
+  function initDonateButtons() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>(
+      "button[data-paypal-donate]",
+    );
+
+    buttons.forEach((button) => {
+      if (button.dataset.initialized) return;
+      button.dataset.initialized = "true";
+
+      button.addEventListener("click", () => {
+        const hostedButtonId = button.dataset.paypalDonate;
+        if (hostedButtonId) {
+          startPayPalDonation(hostedButtonId, button);
+        }
+      });
+    });
+  }
+
+  initDonateButtons();
+
+  document.addEventListener("astro:page-load", initDonateButtons);
+</script>
