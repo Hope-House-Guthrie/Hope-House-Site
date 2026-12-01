@@ -1,5 +1,5 @@
 ---
-import Layout from "../layouts/main.astro";
+import Layout from "../layouts/main/layout.astro";
 import EventsWeather from "../components/EventWeather.astro";
 
 const upcomingEvents = [
@@ -45,8 +45,7 @@ const upcomingEvents = [
       <div
         class="mb-5 mt-4 h-1 w-full rounded-full bg-sky-700"
         aria-hidden="true"
-      >
-      </div>
+      ></div>
 
       <p class="mb-8 max-w-2xl leading-relaxed text-slate-700">
         A place to see public Hope House events and selected gatherings from
@@ -54,10 +53,10 @@ const upcomingEvents = [
       </p>
 
       <!-- TJ: Replace this placeholder with the public Google Calendar. -->
-      <div
-        class="hope-frame flex min-h-80 flex-col items-center justify-center bg-sky-50 px-6 py-12 text-center"
-      >
-        <span class="mb-4 text-5xl" aria-hidden="true">📅</span>
+      <div class="hope-frame flex min-h-80 flex-col items-center justify-center bg-sky-50 px-6 py-12 text-center">
+        <span class="mb-4 text-5xl" aria-hidden="true">
+          📅
+        </span>
 
         <h3 class="mb-3 text-2xl font-bold text-sky-700">
           Our Calendar Is Coming Soon
@@ -81,14 +80,13 @@ const upcomingEvents = [
       <div
         class="mb-8 mt-4 h-1 w-full rounded-full bg-sky-700"
         aria-hidden="true"
-      >
-      </div>
+      ></div>
 
       <div class="hope-frame overflow-hidden bg-white lg:grid lg:grid-cols-2">
-        <div
-          class="flex min-h-64 flex-col items-center justify-center bg-amber-50 p-8 text-center sm:min-h-80"
-        >
-          <span class="mb-4 text-7xl" aria-hidden="true">🍂</span>
+        <div class="flex min-h-64 flex-col items-center justify-center bg-amber-50 p-8 text-center sm:min-h-80">
+          <span class="mb-4 text-7xl" aria-hidden="true">
+            🍂
+          </span>
           <p class="text-2xl font-extrabold text-amber-900 sm:text-3xl">
             Fall, Friends &amp; Community
           </p>
@@ -98,9 +96,7 @@ const upcomingEvents = [
         </div>
 
         <div class="p-6 sm:p-8 lg:p-10">
-          <span
-            class="mb-4 inline-block rounded-full border border-sky-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700"
-          >
+          <span class="mb-4 inline-block rounded-full border border-sky-200 bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700">
             Featured Hope House Event
           </span>
 
@@ -156,8 +152,7 @@ const upcomingEvents = [
       <div
         class="mb-5 mt-4 h-1 w-full rounded-full bg-sky-700"
         aria-hidden="true"
-      >
-      </div>
+      ></div>
 
       <p class="mb-8 max-w-2xl leading-relaxed text-slate-700">
         We’re building this space for Hope House gatherings, community events,
@@ -166,32 +161,30 @@ const upcomingEvents = [
       </p>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {
-          upcomingEvents.map((event) => (
-            <article class="hope-frame hope-frame-accent flex flex-col bg-sky-50 p-6">
-              <span class="mb-4 text-4xl" aria-hidden="true">
-                {event.icon}
-              </span>
+        {upcomingEvents.map((event) => (
+          <article class="hope-frame hope-frame-accent flex flex-col bg-sky-50 p-6">
+            <span class="mb-4 text-4xl" aria-hidden="true">
+              {event.icon}
+            </span>
 
-              <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-sky-700">
-                {event.category}
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-sky-700">
+              {event.category}
+            </p>
+
+            <h3 class="mb-3 text-xl font-bold text-sky-700">{event.title}</h3>
+
+            <p class="mb-6 leading-relaxed text-slate-700">
+              {event.description}
+            </p>
+
+            <div class="mt-auto border-t border-sky-100 pt-4">
+              <p class="text-sm font-semibold text-slate-800">
+                {event.location}
               </p>
-
-              <h3 class="mb-3 text-xl font-bold text-sky-700">{event.title}</h3>
-
-              <p class="mb-6 leading-relaxed text-slate-700">
-                {event.description}
-              </p>
-
-              <div class="mt-auto border-t border-sky-100 pt-4">
-                <p class="text-sm font-semibold text-slate-800">
-                  {event.location}
-                </p>
-                <p class="mt-2 text-sm text-slate-600">{event.detail}</p>
-              </div>
-            </article>
-          ))
-        }
+              <p class="mt-2 text-sm text-slate-600">{event.detail}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -207,8 +200,7 @@ const upcomingEvents = [
         <div
           class="mb-5 mt-4 h-1 w-full rounded-full bg-sky-700"
           aria-hidden="true"
-        >
-        </div>
+        ></div>
 
         <p class="mb-6 max-w-2xl leading-relaxed text-slate-700">
           Hosting an event in Guthrie or a surrounding community? Send us the

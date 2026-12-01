@@ -1,0 +1,45 @@
+---
+import "@/styles/main.css";
+import hhgLogo from "@/assets/logo.svg";
+import Header from "./header.astro";
+import Footer from "./footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Hope House Guthrie - Providing shelter, food, clothing, and recovery support in Logan County, OK.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={hhgLogo.src} />
+    <meta name="description" content={description} />
+    <title>{title} | Hope House Guthrie</title>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+    <!-- Announcement Bar -->
+    <div class="bg-sky-700 text-white text-sm font-medium py-1.5 px-4 text-center">
+      <span>
+        Serving lunch daily 11:00 AM – 1:00 PM @ 1916 E Perkins Ave, Guthrie, OK
+        73044
+      </span>
+    </div>
+
+    <Header />
+
+    <!-- Page Content -->
+    <main class="grow">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

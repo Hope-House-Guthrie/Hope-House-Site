@@ -1,5 +1,5 @@
 ---
-import Layout from "../layouts/main.astro";
+import Layout from "../layouts/main/layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 
 const inputClass =
@@ -37,10 +37,7 @@ const inputClass =
         </p>
 
         <!-- TJ: Connect submission handling and flyer uploads before enabling. -->
-        <form
-          class="mt-8 space-y-8"
-          onsubmit="event.preventDefault()"
-        >
+        <form class="mt-8 space-y-8" onsubmit="event.preventDefault()">
           <fieldset>
             <legend class="text-lg font-bold text-sky-700">
               Your Contact Information
@@ -314,8 +311,8 @@ const inputClass =
               />
               <span>
                 I confirm that I have permission to share these event details
-                and any uploaded flyer for public use. I understand that
-                Hope House Guthrie reviews submissions and does not guarantee
+                and any uploaded flyer for public use. I understand that Hope
+                House Guthrie reviews submissions and does not guarantee
                 publication. *
               </span>
             </label>

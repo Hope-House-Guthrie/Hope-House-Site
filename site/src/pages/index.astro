@@ -1,5 +1,5 @@
 ---
-import Layout from "../layouts/main.astro";
+import Layout from "../layouts/main/layout.astro";
 import { Image, getImage } from "astro:assets";
 import aerialImage from "../assets/new-aerial.jpeg";
 
@@ -35,28 +35,19 @@ const optimizedAerialImage = await getImage({
       class="pointer-events-none absolute inset-0 z-[1] hidden lg:block"
       style="background-color: rgba(32, 32, 34, 0.627);"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
 
-    <div
-      class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:flex lg:min-h-[calc(100vh-108px)] lg:items-center lg:px-8 lg:py-20"
-    >
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:flex lg:min-h-[calc(100vh-108px)] lg:items-center lg:px-8 lg:py-20">
       <div class="max-w-3xl lg:pl-14">
-        <span
-          class="mb-4 inline-block rounded-full border border-sky-200 bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700 lg:border-sky-700 lg:bg-sky-900/80 lg:text-sky-300"
-        >
+        <span class="mb-4 inline-block rounded-full border border-sky-200 bg-sky-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700 lg:border-sky-700 lg:bg-sky-900/80 lg:text-sky-300">
           Serving Oklahoma
         </span>
 
-        <h1
-          class="hero-heading mb-5 text-4xl font-extrabold leading-tight tracking-tight text-sky-700 sm:text-5xl lg:mb-6 lg:text-6xl lg:text-white"
-        >
+        <h1 class="hero-heading mb-5 text-4xl font-extrabold leading-tight tracking-tight text-sky-700 sm:text-5xl lg:mb-6 lg:text-6xl lg:text-white">
           Hope Starts Here.
         </h1>
 
-        <p
-          class="mb-6 max-w-xl text-lg leading-relaxed text-slate-700 sm:text-xl lg:text-slate-100"
-        >
+        <p class="mb-6 max-w-xl text-lg leading-relaxed text-slate-700 sm:text-xl lg:text-slate-100">
           Hope House Guthrie provides shelter, meals, clothing, recovery
           support, and a path towards stability for people from across Oklahoma
           who need a place to begin again.
@@ -92,8 +83,7 @@ const optimizedAerialImage = await getImage({
         <div
           class="mx-auto mt-4 mb-5 h-1 w-full rounded-full bg-sky-700"
           aria-hidden="true"
-        >
-        </div>
+        ></div>
 
         <p class="mx-auto max-w-2xl text-slate-900 leading-relaxed">
           We advocate for every person who comes through our doors, offering
@@ -191,8 +181,7 @@ const optimizedAerialImage = await getImage({
         <div
           class="mx-auto mt-4 mb-4 h-1 w-full rounded-full bg-sky-700"
           aria-hidden="true"
-        >
-        </div>
+        ></div>
 
         <p class="mx-auto max-w-2xl text-slate-600">
           Meals, essential resources, and hope for our community.
@@ -200,10 +189,10 @@ const optimizedAerialImage = await getImage({
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
-        <div
-          class="hope-frame hope-frame-accent bg-white px-6 py-8 text-center"
-        >
-          <div class="text-3xl mb-3" aria-hidden="true">🍲</div>
+        <div class="hope-frame hope-frame-accent bg-white px-6 py-8 text-center">
+          <div class="text-3xl mb-3" aria-hidden="true">
+            🍲
+          </div>
 
           <h3 class="text-xl font-bold text-sky-700">Meals Served</h3>
 
@@ -212,10 +201,10 @@ const optimizedAerialImage = await getImage({
           </p>
         </div>
 
-        <div
-          class="hope-frame hope-frame-accent bg-white px-6 py-8 text-center"
-        >
-          <div class="text-3xl mb-3" aria-hidden="true">📦</div>
+        <div class="hope-frame hope-frame-accent bg-white px-6 py-8 text-center">
+          <div class="text-3xl mb-3" aria-hidden="true">
+            📦
+          </div>
 
           <h3 class="text-xl font-bold text-sky-700">Food Boxes Distributed</h3>
 

@@ -1,5 +1,5 @@
 ---
-import Layout from "../layouts/main.astro";
+import Layout from "../layouts/main/layout.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { Image } from "astro:assets";
 
@@ -140,74 +140,72 @@ const recognitionGroups = [
   />
 
   <!-- Community Partners and Supporters -->
-  {
-    recognitionGroups.map((group) => (
-      <section
-        class={`${group.background} py-8 sm:py-10`}
-        aria-labelledby={group.id}
-      >
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div class="mb-6 text-center">
-            <h2
-              id={group.id}
-              class="text-3xl font-bold tracking-tight text-sky-700 sm:text-4xl"
-            >
-              {group.title}
-            </h2>
+  {recognitionGroups.map((group) => (
+    <section
+      class={`${group.background} py-8 sm:py-10`}
+      aria-labelledby={group.id}
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-6 text-center">
+          <h2
+            id={group.id}
+            class="text-3xl font-bold tracking-tight text-sky-700 sm:text-4xl"
+          >
+            {group.title}
+          </h2>
 
-            <div
-              class="mx-auto mt-4 h-1 w-full rounded-full bg-sky-700"
-              aria-hidden="true"
-            />
+          <div
+            class="mx-auto mt-4 h-1 w-full rounded-full bg-sky-700"
+            aria-hidden="true"
+          />
 
-            <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-slate-700">
-              {group.description}
-            </p>
-          </div>
-
-          <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {group.organizations.map((organization, index) => (
-              <li
-                class:list={[
-                  "flex",
-                  {
-                    "lg:col-start-2":
-                      index === group.organizations.length - 1 &&
-                      group.organizations.length % 3 === 1,
-                  },
-                ]}
-              >
-                <a
-                  href={organization.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${organization.name} website (opens in a new tab)`}
-                  class="hope-frame hope-frame-accent group flex min-h-44 w-full flex-col items-center justify-center bg-white p-4 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 motion-reduce:transform-none motion-reduce:transition-none"
-                >
-                  <div class="flex h-24 w-full items-center justify-center">
-                    <Image
-                      src={organization.logo}
-                      alt=""
-                      width={320}
-                      format={
-                        organization.logo.format === "svg" ? undefined : "webp"
-                      }
-                      loading="lazy"
-                      class="h-auto max-h-24 w-auto max-w-full object-contain"
-                    />
-                  </div>
-
-                  <h3 class="mt-3 text-center text-lg font-bold leading-snug text-sky-700 group-hover:underline group-focus-visible:underline">
-                    {organization.name}
-                  </h3>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-slate-700">
+            {group.description}
+          </p>
         </div>
-      </section>
-    ))
-  }
+
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {group.organizations.map((organization, index) => (
+            <li
+              class:list={[
+                "flex",
+                {
+                  "lg:col-start-2":
+                    index === group.organizations.length - 1 &&
+                    group.organizations.length % 3 === 1,
+                },
+              ]}
+            >
+              <a
+                href={organization.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${organization.name} website (opens in a new tab)`}
+                class="hope-frame hope-frame-accent group flex min-h-44 w-full flex-col items-center justify-center bg-white p-4 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 motion-reduce:transform-none motion-reduce:transition-none"
+              >
+                <div class="flex h-24 w-full items-center justify-center">
+                  <Image
+                    src={organization.logo}
+                    alt=""
+                    width={320}
+                    format={
+                      organization.logo.format === "svg" ? undefined : "webp"
+                    }
+                    loading="lazy"
+                    class="h-auto max-h-24 w-auto max-w-full object-contain"
+                  />
+                </div>
+
+                <h3 class="mt-3 text-center text-lg font-bold leading-snug text-sky-700 group-hover:underline group-focus-visible:underline">
+                  {organization.name}
+                </h3>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
 
   <!-- Partnership and Support Inquiry -->
   <section class="bg-white pb-8 pt-4 sm:pb-10">
@@ -342,25 +340,23 @@ const recognitionGroups = [
             <p class="mt-1 text-sm text-slate-600">Select all that apply.</p>
 
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
-              {
-                [
-                  "Financial support",
-                  "Goods or supplies",
-                  "Services or discounts",
-                  "Community partnership",
-                  "Other / I’d like to discuss ideas",
-                ].map((option) => (
-                  <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-sky-200 bg-white px-4 py-3 text-slate-700">
-                    <input
-                      type="checkbox"
-                      name="interests"
-                      value={option}
-                      class="h-5 w-5 shrink-0 accent-sky-700"
-                    />
-                    <span>{option}</span>
-                  </label>
-                ))
-              }
+              {[
+                "Financial support",
+                "Goods or supplies",
+                "Services or discounts",
+                "Community partnership",
+                "Other / I’d like to discuss ideas",
+              ].map((option) => (
+                <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-sky-200 bg-white px-4 py-3 text-slate-700">
+                  <input
+                    type="checkbox"
+                    name="interests"
+                    value={option}
+                    class="h-5 w-5 shrink-0 accent-sky-700"
+                  />
+                  <span>{option}</span>
+                </label>
+              ))}
             </div>
           </fieldset>
 
@@ -390,7 +386,6 @@ const recognitionGroups = [
             >
               Submit Inquiry
             </button>
-
           </div>
         </form>
       </div>
