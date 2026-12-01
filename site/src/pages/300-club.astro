@@ -3,8 +3,22 @@ import Layout from "../layouts/main.astro";
 import PageHeader from "../components/PageHeader.astro";
 import { Image } from "astro:assets";
 import paypalLogo from "../assets/paypal-logo.jpg";
+import DonateButton from "@/lib/paypal/donate-button.astro";
 
-const givingLevels = [10, 25, 50];
+const givingLevels = [
+  {
+    amount: 10,
+    hostedButtonId: "P7GEN76JU5WJG",
+  },
+  {
+    amount: 25,
+    hostedButtonId: "C4P9VPA2QX74S",
+  },
+  {
+    amount: 50,
+    hostedButtonId: "W6XZC8GNHXNPN",
+  },
+];
 ---
 
 <Layout title="The 300 Club">
@@ -18,17 +32,14 @@ const givingLevels = [10, 25, 50];
             A Little Each Month. A Community of Hope.
           </p>
 
-          <h2
-            class="mt-3 text-3xl font-bold leading-tight text-sky-700 sm:text-4xl"
-          >
+          <h2 class="mt-3 text-3xl font-bold leading-tight text-sky-700 sm:text-4xl">
             Be Part of What Makes Tomorrow Possible.
           </h2>
 
           <div
             class="mt-4 h-1 w-full rounded-full bg-sky-700"
             aria-hidden="true"
-          >
-          </div>
+          ></div>
 
           <p class="mt-5 text-lg leading-relaxed text-slate-700">
             Starting at $10 a month, you can help keep Hope House Guthrie ready
@@ -49,9 +60,7 @@ const givingLevels = [10, 25, 50];
           </a>
         </div>
 
-        <div
-          class="hope-frame hope-frame-accent bg-sky-50 p-8 text-center sm:p-10"
-        >
+        <div class="hope-frame hope-frame-accent bg-sky-50 p-8 text-center sm:p-10">
           <p class="text-sm font-bold uppercase tracking-wider text-sky-700">
             Small Gifts. Steady Hope.
           </p>
@@ -69,9 +78,7 @@ const givingLevels = [10, 25, 50];
             Every member belongs to the same community of hope.
           </p>
 
-          <p
-            class="mt-6 border-t border-sky-200 pt-6 font-semibold text-sky-700"
-          >
+          <p class="mt-6 border-t border-sky-200 pt-6 font-semibold text-sky-700">
             You don’t have to give big to be part of something life-changing.
           </p>
         </div>
@@ -121,9 +128,7 @@ const givingLevels = [10, 25, 50];
         </article>
       </div>
 
-      <p
-        class="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-slate-600"
-      >
+      <p class="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-slate-600">
         The 300 Club supports the ongoing work of Hope House Guthrie. Gifts help
         meet needs across our services.
       </p>
@@ -177,8 +182,8 @@ const givingLevels = [10, 25, 50];
       </div>
 
       <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {
-          givingLevels.map((amount) => (
+        {givingLevels.map(({ amount, hostedButtonId }) => {
+          return (
             <article class="hope-frame hope-frame-accent flex flex-col bg-white p-6 text-center">
               <p class="text-xs font-bold uppercase tracking-wider text-sky-700">
                 The 300 Club
@@ -190,21 +195,17 @@ const givingLevels = [10, 25, 50];
 
               <p class="mt-2 text-slate-600">per month</p>
 
-              <a
-                href="https://www.paypal.com/donate/?hosted_button_id=UHYGPXHGPU6HQ"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hope-action mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-600 px-4 py-3 font-bold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
+              <DonateButton
+                hostedButtonId={hostedButtonId}
+                class="hope-action mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-600 px-4 py-3 font-bold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
               >
                 Count Me In →
-              </a>
+              </DonateButton>
             </article>
-          ))
-        }
+          );
+        })}
 
-        <article
-          class="hope-frame hope-frame-accent flex flex-col bg-white p-6 text-center"
-        >
+        <article class="hope-frame hope-frame-accent flex flex-col bg-white p-6 text-center">
           <p class="text-xs font-bold uppercase tracking-wider text-sky-700">
             The 300 Club
           </p>
@@ -213,14 +214,12 @@ const givingLevels = [10, 25, 50];
 
           <p class="mt-2 text-slate-600">starting at $10 per month</p>
 
-          <a
-            href="https://www.paypal.com/donate/?hosted_button_id=UHYGPXHGPU6HQ"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hope-action mt-auto inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-600 px-4 py-3 font-bold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
+          <DonateButton
+            hostedButtonId="8JASHHB2HTEHN"
+            class="hope-action mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-600 px-4 py-3 font-bold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
           >
             Give Your Amount →
-          </a>
+          </DonateButton>
         </article>
       </div>
 
