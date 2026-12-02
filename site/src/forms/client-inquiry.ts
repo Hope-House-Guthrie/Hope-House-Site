@@ -3,7 +3,6 @@ const ACTION_URL =
 
 export interface ClientInquirySubmission {
   fullName: string;
-  /** YYYY-MM-DD */
   dateOfBirth: string;
   phoneOrEmail: string;
   preferredContact: string;
