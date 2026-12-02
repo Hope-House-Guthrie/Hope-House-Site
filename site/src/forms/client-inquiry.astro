@@ -1,0 +1,354 @@
+---
+import PhoneInput from "./lib/phone-input.astro";
+---
+
+<form
+  data-client-inquiry-form
+  class="hope-frame hope-frame-accent bg-white p-6 sm:p-8"
+>
+  <div class="mb-6 rounded-lg border border-sky-200 bg-white p-4 sm:p-5 text-sm sm:text-base leading-relaxed text-slate-700">
+    <p>
+      <strong class="text-slate-900">Please note: </strong>
+      Hope House Guthrie provides shelter and community support. We are not a
+      medical facility and do not provide on-site medical or nursing care. If
+      you need assistance that requires medical personnel, please discuss those
+      needs with our intake team so we can determine whether our services can
+      meet your needs.
+    </p>
+  </div>
+
+  <p class="text-sm text-slate-600 mb-6">Fields marked with * are required.</p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div class="sm:col-span-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_140px] gap-4">
+        <div>
+          <label class="block font-semibold text-slate-900">
+            <span class="block mb-2">First Name *</span>
+            <input
+              type="text"
+              name="firstName"
+              autocomplete="given-name"
+              maxlength="100"
+              required
+              class="block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+            />
+          </label>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-900">
+            <span class="block mb-2">Middle Name</span>
+            <input
+              type="text"
+              name="middleName"
+              autocomplete="additional-name"
+              maxlength="100"
+              class="block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+            />
+          </label>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-900">
+            <span class="block mb-2">Last Name *</span>
+            <input
+              type="text"
+              name="lastName"
+              autocomplete="family-name"
+              maxlength="100"
+              required
+              class="block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+            />
+          </label>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-900">
+            <span class="block mb-2">Suffix</span>
+            <select
+              name="suffix"
+              autocomplete="honorific-suffix"
+              class="block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+            >
+              <option value="">None</option>
+              <option value="Jr.">Jr.</option>
+              <option value="Sr.">Sr.</option>
+              <option value="I">I</option>
+              <option value="II">II</option>
+              <option value="III">III</option>
+              <option value="IV">IV</option>
+              <option value="V">V</option>
+              <option value="VI">VI</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">Date of Birth *</span>
+        <input
+          type="date"
+          name="dateOfBirth"
+          autocomplete="bday"
+          required
+          class="block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-4 py-3 text-base font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        />
+      </label>
+    </div>
+
+    <PhoneInput name="phone" label="Phone Number" />
+
+    <div>
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">Email Address</span>
+        <input
+          name="email"
+          type="email"
+          autocomplete="email"
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        />
+      </label>
+    </div>
+
+    <div class="sm:col-span-2">
+      <p class="text-sm text-slate-600">
+        Please provide a phone number or email address where we can reach you.
+      </p>
+    </div>
+
+    <div>
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">Preferred Contact Method *</span>
+        <select
+          name="contactMethod"
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        >
+          <option value="">Select an option</option>
+          <option value="Phone call">Phone call</option>
+          <option value="Text message">Text message</option>
+          <option value="Email">Email</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">Who Needs Shelter? *</span>
+        <select
+          name="householdType"
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        >
+          <option value="">Select an option</option>
+          <option value="An individual">An individual</option>
+          <option value="A family">A family</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="text-sm text-slate-600 mb-6">
+      Each adult seeking shelter must complete a separate inquiry. Include any
+      children accompanying you in your inquiry.
+    </p>
+
+    <div>
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">Number of Children *</span>
+        <input
+          name="children"
+          type="number"
+          min="0"
+          step="1"
+          value="0"
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        />
+      </label>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">When Do You Need Shelter? *</span>
+        <select
+          name="shelterTiming"
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        >
+          <option value="">Select an option</option>
+          <option value="Today">Today</option>
+          <option value="Within the next week">Within the next week</option>
+          <option value="Later">Later</option>
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">
+          Are you willing to receive COVID-19 and flu vaccinations? *
+        </span>
+        <select
+          name="vaccinationWillingness"
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        >
+          <option value="">Select an option</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+          <option value="Would like to discuss with staff">
+            Would like to discuss with staff
+          </option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="block font-semibold text-slate-900">
+        <span class="block mb-2">Anything Else You Would Like Us to Know?</span>
+        <textarea
+          name="message"
+          rows="4"
+          maxlength="2000"
+          class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 font-normal text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-200"
+        ></textarea>
+        <span class="mt-2 block text-sm font-normal text-slate-500">
+          Please do not include Social Security numbers or detailed medical
+          information.
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <p
+    role="status"
+    aria-live="polite"
+    class="mt-4 text-sm text-slate-600 empty:hidden"
+  ></p>
+
+  <button
+    type="submit"
+    class="hope-action mt-6 w-full rounded-lg bg-emerald-600 px-6 py-3.5 font-bold text-white transition-colors hover:bg-emerald-700 focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    Submit Inquiry
+  </button>
+</form>
+
+<script>
+  import {
+    submitClientInquiry,
+    type ClientInquirySubmission,
+  } from "./client-inquiry";
+
+  const FORM_SELECTOR = "form[data-client-inquiry-form]";
+
+  function getFieldByName<T extends HTMLElement>(
+    form: HTMLFormElement,
+    name: string,
+  ): T | null {
+    return form.querySelector<T>(`[name="${name}"]`);
+  }
+
+  function clearContactValidity(form: HTMLFormElement) {
+    const phoneInput = getFieldByName<HTMLInputElement>(form, "phone");
+    const emailInput = getFieldByName<HTMLInputElement>(form, "email");
+    phoneInput?.setCustomValidity("");
+    emailInput?.setCustomValidity("");
+  }
+
+  document.addEventListener("input", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    const form = target.closest<HTMLFormElement>(FORM_SELECTOR);
+    if (!form) return;
+
+    const fieldName = target.getAttribute("name");
+    if (fieldName === "phone" || fieldName === "email") {
+      clearContactValidity(form);
+    }
+  });
+
+  document.addEventListener("submit", async (event) => {
+    const form =
+      event.target instanceof HTMLFormElement
+        ? event.target.matches(FORM_SELECTOR)
+          ? event.target
+          : null
+        : null;
+    if (!form) return;
+
+    event.preventDefault();
+    clearContactValidity(form);
+
+    const phoneInput = getFieldByName<HTMLInputElement>(form, "phone");
+    const emailInput = getFieldByName<HTMLInputElement>(form, "email");
+    const statusEl = form.querySelector<HTMLElement>('[role="status"]');
+    const submitBtn = form.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    const successUrl = "/client-inquiry-success";
+
+    const formData = new FormData(form);
+    const phone = String(formData.get("phone") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+
+    if (!phone && !email) {
+      const msg = "Please provide a phone number or email address.";
+      phoneInput?.setCustomValidity(msg);
+      emailInput?.setCustomValidity(msg);
+      form.reportValidity();
+      if (statusEl) statusEl.textContent = msg;
+      return;
+    }
+
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    const fullName = [
+      formData.get("firstName"),
+      formData.get("middleName"),
+      formData.get("lastName"),
+      formData.get("suffix"),
+    ]
+      .map((part) => String(part ?? "").trim())
+      .filter(Boolean)
+      .join(" ");
+
+    const phoneOrEmail = [phone, email].filter(Boolean).join(" / ");
+    const message = String(formData.get("message") ?? "").trim();
+
+    const payload: ClientInquirySubmission = {
+      fullName,
+      dateOfBirth: String(formData.get("dateOfBirth") ?? "").trim(),
+      phoneOrEmail,
+      preferredContact: String(formData.get("contactMethod") ?? "").trim(),
+      whoNeedsShelter: String(formData.get("householdType") ?? "").trim(),
+      numberOfChildren: String(formData.get("children") ?? "0").trim(),
+      whenIsShelterNeeded: String(formData.get("shelterTiming") ?? "").trim(),
+      vaccinationAgreement: String(
+        formData.get("vaccinationWillingness") ?? "",
+      ).trim(),
+      ...(message ? { additionalNotes: message } : {}),
+    };
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) statusEl.textContent = "Submitting your inquiry...";
+
+    try {
+      await submitClientInquiry(payload);
+      window.location.assign(successUrl);
+    } catch {
+      if (submitBtn) submitBtn.disabled = false;
+      if (statusEl) {
+        statusEl.textContent =
+          "Something went wrong while submitting your inquiry. Please try again.";
+      }
+    }
+  });
+</script>
