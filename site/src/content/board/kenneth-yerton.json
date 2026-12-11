@@ -3,7 +3,7 @@
   "role": "Non-Voting Advisory Board Member",
   "desc": "Kitchen Manager and Graduate of LTP: Streets to Stability 2026",
   "group": "advisory",
-  "photo": "../../assets/board/kenneth-yerton.png",
+  "photo": "./photo/kenneth-yerton.png",
   "photoPosition": "center 2%",
   "order": 12
 }

@@ -3,7 +3,7 @@
   "role": "Non-Voting Advisory Board Member",
   "desc": "Maintenance Manager and Upcoming Graduate of LTP: Streets to Stability 2026",
   "group": "advisory",
-  "photo": "../../assets/board/mike-grenier.png",
+  "photo": "./photo/mike-grenier.png",
   "photoPosition": "center 20%",
   "order": 11
 }

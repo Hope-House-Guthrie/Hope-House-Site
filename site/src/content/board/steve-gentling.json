@@ -3,7 +3,7 @@
   "role": "Vice Chairman",
   "desc": "Former Mayor of Guthrie; Ret. Colonel, U.S. Air Force",
   "group": "officer",
-  "photo": "../../assets/board/steve-gentling.png",
+  "photo": "./photo/steve-gentling.png",
   "photoPosition": "center 30%",
   "order": 3
 }

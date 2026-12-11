@@ -1,212 +1,61 @@
 ---
-import Layout from "../layouts/main/layout.astro";
-import PageHeader from "../components/PageHeader.astro";
-import { Image } from "astro:assets";
+import Layout from "@/layouts/main/layout.astro";
+import PageHeader from "@/components/PageHeader.astro";
 import PartnerForm from "@/forms/partner-inquiry.astro";
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 
-import unitedWayLogo from "../assets/partners/united-way-logo-HHG.jpg";
-import drugCourtLogo from "../assets/partners/logan-county-drug-court-logo.png";
-import godsFoodBankLogo from "../assets/partners/gods-food-bank-logo.jpg";
-import communityActionLogo from "../assets/partners/community-action-logo.jpg";
-import aarpLogo from "../assets/partners/aarp-logo.svg";
-import loganCommunityLogo from "../assets/partners/lcs-logo.png";
-import regionalFoodBankLogo from "../assets/partners/rfb.jpeg";
-
-import good360Logo from "../assets/partners/good360.png";
-import naeirLogo from "../assets/partners/naeir.svg";
-import feedTheChildrenLogo from "../assets/partners/feedthechildren-logo.png";
-import lowesLogo from "../assets/partners/lowes.png";
-import freshLogo from "../assets/partners/fresh_reasors.svg";
-import disneyStoreLogo from "../assets/partners/disney-store-logo.svg";
-import jackBeLogo from "../assets/partners/jackbe.png";
-import visionSourceLogo from "../assets/partners/vision-source.png";
-import workforceLogo from "../assets/partners/OWB-transparent-bg.webp";
-import gmeLogo from "../assets/partners/gme-black-red-logo.jpg";
-
-const partners = [
-  {
-    name: "United Way of Logan County",
-    logo: unitedWayLogo,
-    url: "https://unitedwayokc.org/partnerships/united-way-of-logan-county/",
-  },
-  {
-    name: "Logan County Drug Court",
-    logo: drugCourtLogo,
-    url: "https://logancodrugcourt.org/",
-  },
-  {
-    name: "God’s Food Bank",
-    logo: godsFoodBankLogo,
-    url: "https://www.godsfoodbank.org/",
-  },
-  {
-    name: "Central Oklahoma Community Action Agency",
-    logo: communityActionLogo,
-    url: "https://cocaa.org/logan-county/",
-  },
-  {
-    name: "AARP",
-    logo: aarpLogo,
-    url: "https://www.aarp.org/",
-  },
-  {
-    name: "Logan Community Services, Inc.",
-    logo: loganCommunityLogo,
-    url: "https://www.servinglogan.com/",
-  },
-  {
-    name: "Regional Food Bank of Oklahoma",
-    logo: regionalFoodBankLogo,
-    url: "https://www.regionalfoodbank.org/",
-  },
-];
-
-const supporters = [
-  {
-    name: "Good360",
-    logo: good360Logo,
-    url: "https://good360.org/",
-  },
-  {
-    name: "NAEIR",
-    logo: naeirLogo,
-    url: "https://www.naeir.org/",
-  },
-  {
-    name: "Feed the Children",
-    logo: feedTheChildrenLogo,
-    url: "https://www.feedthechildren.org/",
-  },
-  {
-    name: "Lowe’s",
-    logo: lowesLogo,
-    url: "https://www.lowes.com/",
-  },
-  {
-    name: "Fresh by Reasor’s",
-    logo: freshLogo,
-    url: "https://www.freshbyreasors.com/",
-  },
-  {
-    name: "Disney Store",
-    logo: disneyStoreLogo,
-    url: "https://www.disneystore.com/",
-  },
-  {
-    name: "JackBe",
-    logo: jackBeLogo,
-    url: "https://jackbe.com/",
-  },
-  {
-    name: "Vision Source Guthrie",
-    logo: visionSourceLogo,
-    url: "https://www.visionsource-guthrie.com/",
-  },
-  {
-    name: "Oklahoma’s Workforce Board",
-    logo: workforceLogo,
-    url: "https://cowib.org/",
-  },
-  {
-    name: "General Mailing Equipment 'GME'",
-    logo: gmeLogo,
-    url: "https://gmeoffice.tech",
-  },
-];
-
-const recognitionGroups = [
-  {
-    id: "partners-title",
-    title: "Community Partners",
-    description:
-      "Working together to connect our community with food, resources, recovery support, and opportunities.",
-    organizations: partners,
-    background: "bg-sky-50",
-  },
-  {
-    id: "supporters-title",
-    title: "Community Supporters",
-    description:
-      "Thank you to the organizations and businesses whose generosity helps us meet everyday needs and keep hope moving forward.",
-    organizations: supporters,
-    background: "bg-white",
-  },
-];
+const supporters = await getCollection("supporters");
 ---
 
-<Layout title="Partners & Supporters">
+<Layout title="Community Support">
   <PageHeader
-    title="Partners & Supporters"
-    description="Thank you to the organizations and businesses that help us serve hope and move forward."
+    title="Community Support"
+    description="Thank you to the individuals, families, churches, foundations, businesses, and community organizations whose generosity and collaboration help Hope House Guthrie provide meals, safe shelter, and support to the people we serve."
   />
 
-  <!-- Community Partners and Supporters -->
-  {recognitionGroups.map((group) => (
-    <section
-      class={`${group.background} py-8 sm:py-10`}
-      aria-labelledby={group.id}
-    >
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-6 text-center">
-          <h2
-            id={group.id}
-            class="text-3xl font-bold tracking-tight text-sky-700 sm:text-4xl"
+  <!-- Community Support -->
+  <section
+    class="bg-sky-50 py-8 sm:py-10"
+    aria-labelledby="community-support-title"
+  >
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {supporters.map(({ data: organization }, index) => (
+          <li
+            class:list={[
+              "flex",
+              {
+                "lg:col-start-2":
+                  index === supporters.length - 1 &&
+                  supporters.length % 3 === 1,
+              },
+            ]}
           >
-            {group.title}
-          </h2>
-
-          <div
-            class="mx-auto mt-4 h-1 w-full rounded-full bg-sky-700"
-            aria-hidden="true"
-          />
-
-          <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-slate-700">
-            {group.description}
-          </p>
-        </div>
-
-        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {group.organizations.map((organization, index) => (
-            <li
-              class:list={[
-                "flex",
-                {
-                  "lg:col-start-2":
-                    index === group.organizations.length - 1 &&
-                    group.organizations.length % 3 === 1,
-                },
-              ]}
+            <a
+              href={organization.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${organization.name} website (opens in a new tab)`}
+              class="hope-frame hope-frame-accent group flex min-h-44 w-full flex-col items-center justify-center bg-white p-4 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 motion-reduce:transform-none motion-reduce:transition-none"
             >
-              <a
-                href={organization.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${organization.name} website (opens in a new tab)`}
-                class="hope-frame hope-frame-accent group flex min-h-44 w-full flex-col items-center justify-center bg-white p-4 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700 motion-reduce:transform-none motion-reduce:transition-none"
-              >
-                <div class="flex h-24 w-full items-center justify-center">
-                  <Image
-                    src={organization.logo}
-                    alt=""
-                    width={320}
-                    format={
-                      organization.logo.format === "svg" ? undefined : "webp"
-                    }
-                    loading="lazy"
-                    class="h-auto max-h-24 w-auto max-w-full object-contain"
-                  />
-                </div>
-
-                <h3 class="mt-3 text-center text-lg font-bold leading-snug text-sky-700 group-hover:underline group-focus-visible:underline">
-                  {organization.name}
-                </h3>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  ))}
+              <div class="flex h-24 w-full items-center justify-center">
+                <Image
+                  src={organization.logo}
+                  alt={organization.name}
+                  width={320}
+                  format="webp"
+                  quality={85}
+                  loading="lazy"
+                  class="h-auto max-h-24 w-auto max-w-full object-contain"
+                />
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <!-- Partnership and Support Inquiry -->
   <section class="bg-white pb-8 pt-4 sm:pb-10">

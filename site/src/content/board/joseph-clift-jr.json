@@ -3,7 +3,7 @@
   "role": "Non-Voting Advisory Board Member",
   "desc": "Transportation Manager and Current Member of LTP: Streets to Stability",
   "group": "advisory",
-  "photo": "../../assets/board/joseph-clift-jr.png",
+  "photo": "./photo/joseph-clift-jr.png",
   "photoPosition": "center 15%",
   "order": 13
 }

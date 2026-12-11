@@ -3,7 +3,7 @@
   "role": "Board Member",
   "desc": "OG&E Community Reach Coordinator",
   "group": "board",
-  "photo": "../../assets/board/allison-terrill.png",
+  "photo": "./photo/allison-terrill.png",
   "photoPosition": "center 6%",
   "order": 6
 }

@@ -17,10 +17,23 @@ const board = defineCollection({
     }),
 });
 
+const supporters = defineCollection({
+  loader: glob({
+    pattern: "**/*.json",
+    base: "./src/content/supporter",
+  }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      logo: image(),
+      url: z.url(),
+    }),
+});
+
 const testimonials = defineCollection({
   loader: glob({
     pattern: "**/*.json",
-    base: "./src/content/testimonials",
+    base: "./src/content/testimonial",
   }),
   schema: ({ image }) =>
     z.object({
@@ -36,4 +49,8 @@ const testimonials = defineCollection({
     }),
 });
 
-export const collections = { board, testimonials };
+export const collections = {
+  board,
+  supporters,
+  testimonials,
+};
